@@ -1,0 +1,13 @@
+import { sql } from "../../lib/db.js";
+
+export default async function handler(req, res) {
+  const { id } = req.query;
+
+  if (req.method === "DELETE") {
+    await sql`DELETE FROM transactions WHERE id = ${id}`;
+    return res.status(204).end();
+  }
+
+  res.setHeader("Allow", "DELETE");
+  return res.status(405).json({ error: "Method not allowed" });
+}
